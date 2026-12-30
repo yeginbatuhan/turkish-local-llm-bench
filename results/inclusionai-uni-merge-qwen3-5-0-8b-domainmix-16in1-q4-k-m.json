@@ -1,0 +1,63 @@
+{
+  "model": "hf.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1:Q4_K_M",
+  "label": "inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1:Q4_K_M",
+  "source": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1",
+  "date": "2026-12-30",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "load_seconds": 2.0,
+  "vram_gb": 1.2,
+  "gpu_percent": 100,
+  "avg_tok_s": 436.9,
+  "total_score": 27,
+  "max_score": 60,
+  "tasks": {
+    "ozet": {
+      "score": 8,
+      "note": "3 cümle, 5/5 ana fikir",
+      "tok_s": 424.7,
+      "tokens": 85,
+      "seconds": 0.3,
+      "answer": "Şirket, yerel çalışan bir dil modeli ile e-postaları sınıflandırma için çalıştı. Model, hasar, poliçe yenileme ve şikâyet kategorilerinde iyi sonuç verdi, ancak uzun e-postalarda kararsız kaldı. Ekip, bu e-postaları insan onayına gönderen bir kural ekledi ve işlem süresi belirgin şekilde düştü."
+    },
+    "json": {
+      "score": 8,
+      "note": "4.0/5 alan doğru",
+      "tok_s": 435.5,
+      "tokens": 98,
+      "seconds": 0.3,
+      "answer": "{\n  \"pozisyon\": \"İstanbul merkezli Deniz Finans, hibrit çalışacak Kıdemli Yapay Zeka Mühendisi\",\n  \"sirket\": \"Deniz Finans\",\n  \"sehir\": \"İstanbul\",\n  \"calisma_modeli\": \"Python, LangGraph ve RAG deneyimi şart\",\n  \"beceriler\": [\"Docker\", \"Python\", \"LangGraph\", \"RAG\"]\n}"
+    },
+    "rag": {
+      "score": 5,
+      "note": "1. soru doğru",
+      "tok_s": 446.2,
+      "tokens": 43,
+      "seconds": 0.2,
+      "answer": "Bağlamda yok\n\n1) Cam hasarı yılda bir kez muafiyetsiz karşılanır.\n2) Poliçenin yıllık prim tutarı, bağlamda belirtilmemektedir."
+    },
+    "kod": {
+      "score": 0,
+      "note": "0/5 test geçti",
+      "tok_s": 436.6,
+      "tokens": 72,
+      "seconds": 0.3,
+      "answer": "def slugify_tr(text: str) -> str:\n    lowercase_text = text.lower()\n    result = []\n    for char in lowercase_text:\n        if char.isalpha():\n            result.append(char)\n        elif char.isdigit():\n            result.append(char)\n        else:\n            continue\n    return ''.join(result)"
+    },
+    "mantik": {
+      "score": 0,
+      "note": "yanlış cevap (5)",
+      "tok_s": 438.8,
+      "tokens": 89,
+      "seconds": 0.3,
+      "answer": "Her geliştirici 3 PR açıyor, her PR'ı 2 farklı kişi inceliyor.\n\nHer geliştirici için:\n3 PR açıyor = 3\nHer PR için: 2 kişi inceliyor = 2\n\nToplam inceleme:\n3 (PR açma) + 2 (PR incelişi) = 5\n\nSon satıra sadece sayıyı yaz: **5**"
+    },
+    "imla": {
+      "score": 6,
+      "note": "3/5 hata düzeltildi",
+      "tok_s": 439.4,
+      "tokens": 45,
+      "seconds": 0.2,
+      "answer": "Bu cümlenin yazım hatalarını düzeltti:\n\n\"Yarınki toplantıda herkez kendi projesini anlatacak, bende yapay zeka ajanını göstereceğim.\""
+    }
+  }
+}

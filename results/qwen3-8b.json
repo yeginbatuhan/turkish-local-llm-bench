@@ -1,0 +1,63 @@
+{
+  "model": "qwen3:8b",
+  "label": "qwen3:8b",
+  "source": "https://ollama.com/library/qwen3",
+  "date": "2026-12-30",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "load_seconds": 2.5,
+  "vram_gb": 5.5,
+  "gpu_percent": 100,
+  "avg_tok_s": 77.4,
+  "total_score": 47,
+  "max_score": 60,
+  "tasks": {
+    "ozet": {
+      "score": 9,
+      "note": "2 cümle, 4/5 ana fikir",
+      "tok_s": 71.4,
+      "tokens": 86,
+      "seconds": 1.3,
+      "answer": "Şirket, müşteri e-postalarını sınıflandırmak için yerel bir dil modeli kullandı ve bazı kategorilerde iyi sonuçlar elde etti. Uzun ve çok konu içeren e-postalar için kararsız kaldığı için bu e-postaları insan onayına gönderen bir kural eklemiş ve işlem süresini düşürmüştü."
+    },
+    "json": {
+      "score": 10,
+      "note": "5.0/5 alan doğru",
+      "tok_s": 71.5,
+      "tokens": 77,
+      "seconds": 1.2,
+      "answer": "{\n  \"pozisyon\": \"Kıdemli Yapay Zeka Mühendisi\",\n  \"sirket\": \"Deniz Finans\",\n  \"sehir\": \"İstanbul\",\n  \"calisma_modeli\": \"hibrit\",\n  \"beceriler\": [\"Python\", \"LangGraph\", \"RAG\", \"Docker\"]\n}"
+    },
+    "rag": {
+      "score": 10,
+      "note": "1. soru doğru, uydurmadı",
+      "tok_s": 75.5,
+      "tokens": 29,
+      "seconds": 0.5,
+      "answer": "1) Cam hasarı yılda bir kez muafiyetsiz karşılanır.  \n2) Bağlamda yok."
+    },
+    "kod": {
+      "score": 4,
+      "note": "2/5 test geçti",
+      "tok_s": 74.1,
+      "tokens": 171,
+      "seconds": 2.5,
+      "answer": "```python\nimport re\n\ndef slugify_tr(text: str) -> str:\n    text = text.lower()\n    text = re.sub(r'[çğıİÖŞÜ]', 'cgioisu', text)\n    text = re.sub(r'[ğĞ]', 'g', text)\n    text = re.sub(r'[ıİ]', 'i', text)\n    text = re.sub(r'[öÖ]', 'o', text)\n    text = re.sub(r'[şŞ]', 's', text)\n    text = re.sub(r'[üÜ]', 'u', text)\n    text = re.sub(r'[^a-z0-9\\s-]', '', text)\n    text = re.sub(r'[\\s]+', '-', text)\n    text = re.sub(r'[-]+', '-', text)\n    return text\n```"
+    },
+    "mantik": {
+      "score": 10,
+      "note": "doğru cevap",
+      "tok_s": 84.5,
+      "tokens": 82,
+      "seconds": 1.0,
+      "answer": "Her geliştirici günde 3 PR açtığına göre, 5 geliştirici toplamda:\n\n$$\n5 \\times 3 = 15 \\text{ PR}\n$$\n\nHer PR 2 farklı kişi tarafından incelendiğine göre, toplam inceleme sayısı:\n\n$$\n15 \\times 2 = 30\n$$\n\n**30**"
+    },
+    "imla": {
+      "score": 4,
+      "note": "2/5 hata düzeltildi",
+      "tok_s": 87.5,
+      "tokens": 33,
+      "seconds": 0.5,
+      "answer": "Yarınki toplantıda herkes kendi projesini anlatıcak, bende yapay zeka ajanını gösterecem."
+    }
+  }
+}

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Türkçe Yerel LLM Karnesi</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1f2328;line-height:1.5}
+h1{margin-bottom:.2rem} .muted{color:#656d76} table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}
+th,td{border-bottom:1px solid #d0d7de;padding:.45rem .5rem;text-align:center} th{background:#f6f8fa}
+td.model{text-align:left;font-family:ui-monospace,monospace;font-size:.85rem} .good{color:#1a7f37;font-weight:600}
+.mid{color:#9a6700;font-weight:600} .bad{color:#cf222e;font-weight:600} pre{white-space:pre-wrap;background:#f6f8fa;padding:.6rem;border-radius:6px}
+details{margin:.4rem 0} summary{cursor:pointer;font-weight:600} .wrap{overflow-x:auto}
+</style></head><body>
+<h1>Türkçe Yerel LLM Karnesi</h1>
+<p class="muted">Ollama ile yerelde çalışan modellerin 6 küçük Türkçe görevdeki sonuçları. Puanlama tamamen kural tabanlı:
+kod gerçekten çalıştırılıp test ediliyor, başka bir LLM hakemlik yapmıyor. Donanım: NVIDIA GeForce RTX 4070.</p>
+<div class="wrap"><table><tr><th>#</th><th>Model</th><th>Puan</th><th>Türkçe özet</th><th>İlandan JSON çıkarma</th><th>Bağlama sadakat (RAG)</th><th>Python kodu</th><th>Mantık sorusu</th><th>Türkçe imla düzeltme</th><th>token/sn</th><th>VRAM</th><th>Tarih</th></tr>
+<tr><td>1</td><td class='model'><a href='https://ollama.com/library/gemma4'>gemma4:12b</a></td><td><b>58</b>/60</td><td class='good'>8</td><td class='good'>10</td><td class='good'>10</td><td class='good'>10</td><td class='good'>10</td><td class='good'>10</td><td>116.6</td><td>8.5 GB</td><td>2026-12-30</td></tr><tr><td>2</td><td class='model'><a href='https://huggingface.co/Eas00000n/RepressedMouse'>Eas00000n/RepressedMouse:Q4_K_M</a></td><td><b>48</b>/60</td><td class='good'>8</td><td class='good'>10</td><td class='good'>10</td><td class='bad'>2</td><td class='good'>10</td><td class='good'>8</td><td>57.2</td><td>8.1 GB</td><td>2026-12-30</td></tr><tr><td>3</td><td class='model'><a href='https://ollama.com/library/qwen3'>qwen3:8b</a></td><td><b>47</b>/60</td><td class='good'>9</td><td class='good'>10</td><td class='good'>10</td><td class='bad'>4</td><td class='good'>10</td><td class='bad'>4</td><td>77.4</td><td>5.5 GB</td><td>2026-12-30</td></tr><tr><td>4</td><td class='model'><a href='https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF'>ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF:IQ3_S</a></td><td><b>38</b>/60</td><td class='good'>8</td><td class='good'>10</td><td class='good'>10</td><td class='bad'>0</td><td class='bad'>0</td><td class='good'>10</td><td>5.5</td><td>9.5 GB</td><td>2026-12-30</td></tr><tr><td>5</td><td class='model'><a href='https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1'>inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1:Q4_K_M</a></td><td><b>27</b>/60</td><td class='good'>8</td><td class='good'>8</td><td class='mid'>5</td><td class='bad'>0</td><td class='bad'>0</td><td class='mid'>6</td><td>436.9</td><td>1.2 GB</td><td>2026-12-30</td></tr></table></div>
+<h2>Modellerin cevapları</h2>
+<details><summary>gemma4:12b cevapları</summary><h4>Türkçe özet · 8/10 · 2 cümle, 3/5 ana fikir</h4><pre>Şirket, müşteri hizmetleri e-postalarını sınıflandırmak için yerel bir dil modeli denedi ve modelin belirli kategorilerde başarılı olduğunu ancak karmaşık e-postalarda zorlandığını tespit etti. Ekibin bu karmaşık durumlar için insan onaylı bir kural eklemesi, işlem süresinin belirgin şekilde düşmesini sağladı.</pre><h4>İlandan JSON çıkarma · 10/10 · 5.0/5 alan doğru</h4><pre>```json
+{
+  &quot;pozisyon&quot;: &quot;Kıdemli Yapay Zeka Mühendisi&quot;,
+  &quot;sirket&quot;: &quot;Deniz Finans&quot;,
+  &quot;sehir&quot;: &quot;İstanbul&quot;,
+  &quot;calisma_modeli&quot;: &quot;hibrit&quot;,
+  &quot;beceriler&quot;: [
+    &quot;Python&quot;,
+    &quot;LangGraph&quot;,
+    &quot;RAG&quot;,
+    &quot;Docker&quot;
+  ]
+}
+```</pre><h4>Bağlama sadakat (RAG) · 10/10 · 1. soru doğru, uydurmadı</h4><pre>1) Yılda bir kez.
+2) Bağlamda yok.</pre><h4>Python kodu · 10/10 · 5/5 test geçti</h4><pre>```python
+import re
+
+def slugify_tr(text: str) -&gt; str:
+    # Türkçe karakter dönüşüm tablosu
+    tr_chars = {
+        &#x27;ç&#x27;: &#x27;c&#x27;, &#x27;ğ&#x27;: &#x27;g&#x27;, &#x27;ı&#x27;: &#x27;i&#x27;, &#x27;ö&#x27;: &#x27;o&#x27;, &#x27;ş&#x27;: &#x27;s&#x27;, &#x27;ü&#x27;: &#x27;u&#x27;,
+        &#x27;Ç&#x27;: &#x27;C&#x27;, &#x27;Ğ&#x27;: &#x27;G&#x27;, &#x27;İ&#x27;: &#x27;I&#x27;, &#x27;Ö&#x27;: &#x27;O&#x27;, &#x27;Ş&#x27;: &#x27;S&#x27;, &#x27;Ü&#x27;: &#x27;U&#x27;
+    }
+    
+    # Karakterleri dönüştür ve küçük harfe çevir
+    text = &quot;&quot;.join(tr_chars.get(c, c) for c in text).lower()
+    
+    # Harf ve rakam dışındaki karakterleri temizle (boşluklar dahil)
+    # Sadece harf, rakam ve boşlukları bırakıp diğerlerini siliyoruz
+    text = re.sub(r&#x27;[^a-z0-9\s]&#x27;, &#x27;&#x27;, text)
+    
+    # Fazladan boşlukları temizle ve kelimeler arasına tire koy
+    # split() boşlukları otomatik temizler, join ise tire ekler
+    return &quot;-&quot;.join(text.split())
+```</pre><h4>Mantık sorusu · 10/10 · doğru cevap</h4><pre>5 geliştirici x 3 PR = 15 PR (toplam açılan PR sayısı)
+15 PR x 2 inceleme = 30 inceleme
+
+30</pre><h4>Türkçe imla düzeltme · 10/10 · 5/5 hata düzeltildi</h4><pre>Yarınki toplantıda herkes kendi projesini anlatacak, ben de yapay zeka ajanını göstereceğim.</pre></details><details><summary>Eas00000n/RepressedMouse:Q4_K_M cevapları</summary><h4>Türkçe özet · 8/10 · 2 cümle, 3/5 ana fikir</h4><pre>Şirket, müşteri hizmetleri e-postalarını sınıflandırmak için yerel bir dil modeli denemesi gerçekleştirdi. Modelin çoklu konulu e-postalarda yaşadığı kararsızlık sorunu, e-postaların insan onayına yönlendirildiği bir kural eklenerek çözüldü ve işlem süresi kısaldı.</pre><h4>İlandan JSON çıkarma · 10/10 · 5.0/5 alan doğru</h4><pre>```json
+{
+  &quot;pozisyon&quot;: &quot;Kıdemli Yapay Zeka Mühendisi&quot;,
+  &quot;sirket&quot;: &quot;Deniz Finans&quot;,
+  &quot;sehir&quot;: &quot;İstanbul&quot;,
+  &quot;calisma_modeli&quot;: &quot;hibrit&quot;,
+  &quot;beceriler&quot;: [&quot;Python&quot;, &quot;LangGraph&quot;, &quot;RAG&quot;, &quot;Docker&quot;]
+}
+```</pre><h4>Bağlama sadakat (RAG) · 10/10 · 1. soru doğru, uydurmadı</h4><pre>1) Yılda bir kez muafiyetsiz karşılanır.
+2) Bağlamda yok</pre><h4>Python kodu · 2/10 · 1/5 test geçti</h4><pre>```python
+import re
+import unicodedata
+
+def slugify_tr(text: str) -&gt; str:
+    # Türkçe karakterleri normalize et ve küçük harfe çevir
+    text = text.replace(&quot;ı&quot;, &quot;i&quot;).replace(&quot;İ&quot;, &quot;i&quot;).replace(&quot;I&quot;, &quot;i&quot;).lower()
+    text = unicodedata.normalize(&quot;NFKD&quot;, text)
+    # Harf ve rakam dışındakileri temizle, kelime aralarındaki çoklu tireleri tek tire yap
+    slug = re.sub(r&quot;[^a-z0-9]+&quot;, &quot;-&quot;, text).strip(&quot;-&quot;)
+    return slug
+```</pre><h4>Mantık sorusu · 10/10 · doğru cevap</h4><pre>30</pre><h4>Türkçe imla düzeltme · 8/10 · 4/5 hata düzeltildi</h4><pre>Yarınki toplantıda herkes kendi projesini anlatacak, bende yapay zeka ajanını göstereceğim.</pre></details><details><summary>qwen3:8b cevapları</summary><h4>Türkçe özet · 9/10 · 2 cümle, 4/5 ana fikir</h4><pre>Şirket, müşteri e-postalarını sınıflandırmak için yerel bir dil modeli kullandı ve bazı kategorilerde iyi sonuçlar elde etti. Uzun ve çok konu içeren e-postalar için kararsız kaldığı için bu e-postaları insan onayına gönderen bir kural eklemiş ve işlem süresini düşürmüştü.</pre><h4>İlandan JSON çıkarma · 10/10 · 5.0/5 alan doğru</h4><pre>{
+  &quot;pozisyon&quot;: &quot;Kıdemli Yapay Zeka Mühendisi&quot;,
+  &quot;sirket&quot;: &quot;Deniz Finans&quot;,
+  &quot;sehir&quot;: &quot;İstanbul&quot;,
+  &quot;calisma_modeli&quot;: &quot;hibrit&quot;,
+  &quot;beceriler&quot;: [&quot;Python&quot;, &quot;LangGraph&quot;, &quot;RAG&quot;, &quot;Docker&quot;]
+}</pre><h4>Bağlama sadakat (RAG) · 10/10 · 1. soru doğru, uydurmadı</h4><pre>1) Cam hasarı yılda bir kez muafiyetsiz karşılanır.  
+2) Bağlamda yok.</pre><h4>Python kodu · 4/10 · 2/5 test geçti</h4><pre>```python
+import re
+
+def slugify_tr(text: str) -&gt; str:
+    text = text.lower()
+    text = re.sub(r&#x27;[çğıİÖŞÜ]&#x27;, &#x27;cgioisu&#x27;, text)
+    text = re.sub(r&#x27;[ğĞ]&#x27;, &#x27;g&#x27;, text)
+    text = re.sub(r&#x27;[ıİ]&#x27;, &#x27;i&#x27;, text)
+    text = re.sub(r&#x27;[öÖ]&#x27;, &#x27;o&#x27;, text)
+    text = re.sub(r&#x27;[şŞ]&#x27;, &#x27;s&#x27;, text)
+    text = re.sub(r&#x27;[üÜ]&#x27;, &#x27;u&#x27;, text)
+    text = re.sub(r&#x27;[^a-z0-9\s-]&#x27;, &#x27;&#x27;, text)
+    text = re.sub(r&#x27;[\s]+&#x27;, &#x27;-&#x27;, text)
+    text = re.sub(r&#x27;[-]+&#x27;, &#x27;-&#x27;, text)
+    return text
+```</pre><h4>Mantık sorusu · 10/10 · doğru cevap</h4><pre>Her geliştirici günde 3 PR açtığına göre, 5 geliştirici toplamda:
+
+$$
+5 \times 3 = 15 \text{ PR}
+$$
+
+Her PR 2 farklı kişi tarafından incelendiğine göre, toplam inceleme sayısı:
+
+$$
+15 \times 2 = 30
+$$
+
+**30**</pre><h4>Türkçe imla düzeltme · 4/10 · 2/5 hata düzeltildi</h4><pre>Yarınki toplantıda herkes kendi projesini anlatıcak, bende yapay zeka ajanını gösterecem.</pre></details><details><summary>ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF:IQ3_S cevapları</summary><h4>Türkçe özet · 8/10 · 2 cümle, 3/5 ana fikir</h4><pre>Şirket, müşteri hizmetlerine gelen e-postaları sınıflandırmak için yerel çalışan bir dil modeli denedi; model hasar, poliçe yenileme ve şikâyet kategorilerinde iyi sonuç verdi ancak uzun ve çok konulu e-postalarda kararsız kaldı. Ekip,</pre><h4>İlandan JSON çıkarma · 10/10 · 5.0/5 alan doğru</h4><pre>{&quot;pozisyon&quot;: &quot;Kıdemli Yapay Zeka Mühendisi&quot;, &quot;sirket&quot;: &quot;Deniz Finans&quot;, &quot;sehir&quot;: &quot;İstanbul&quot;, &quot;calisma_modeli&quot;: &quot;hibrit&quot;, &quot;beceriler&quot;: [&quot;Python&quot;, &quot;LangGraph&quot;, &quot;RAG&quot;, &quot;Docker&quot;]}</pre><h4>Bağlama sadakat (RAG) · 10/10 · 1. soru doğru, uydurmadı</h4><pre>1) Bir kez
+2) Bağlamda yok</pre><h4>Python kodu · 0/10 · boş cevap (800 token düşünmeye gitti)</h4><pre></pre><h4>Mantık sorusu · 0/10 · boş cevap (800 token düşünmeye gitti)</h4><pre></pre><h4>Türkçe imla düzeltme · 10/10 · 5/5 hata düzeltildi</h4><pre>Yarınki toplantıda herkes kendi projesini anlatacak, ben de yapay zekâ ajanını göstereceğim.</pre></details><details><summary>inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1:Q4_K_M cevapları</summary><h4>Türkçe özet · 8/10 · 3 cümle, 5/5 ana fikir</h4><pre>Şirket, yerel çalışan bir dil modeli ile e-postaları sınıflandırma için çalıştı. Model, hasar, poliçe yenileme ve şikâyet kategorilerinde iyi sonuç verdi, ancak uzun e-postalarda kararsız kaldı. Ekip, bu e-postaları insan onayına gönderen bir kural ekledi ve işlem süresi belirgin şekilde düştü.</pre><h4>İlandan JSON çıkarma · 8/10 · 4.0/5 alan doğru</h4><pre>{
+  &quot;pozisyon&quot;: &quot;İstanbul merkezli Deniz Finans, hibrit çalışacak Kıdemli Yapay Zeka Mühendisi&quot;,
+  &quot;sirket&quot;: &quot;Deniz Finans&quot;,
+  &quot;sehir&quot;: &quot;İstanbul&quot;,
+  &quot;calisma_modeli&quot;: &quot;Python, LangGraph ve RAG deneyimi şart&quot;,
+  &quot;beceriler&quot;: [&quot;Docker&quot;, &quot;Python&quot;, &quot;LangGraph&quot;, &quot;RAG&quot;]
+}</pre><h4>Bağlama sadakat (RAG) · 5/10 · 1. soru doğru</h4><pre>Bağlamda yok
+
+1) Cam hasarı yılda bir kez muafiyetsiz karşılanır.
+2) Poliçenin yıllık prim tutarı, bağlamda belirtilmemektedir.</pre><h4>Python kodu · 0/10 · 0/5 test geçti</h4><pre>def slugify_tr(text: str) -&gt; str:
+    lowercase_text = text.lower()
+    result = []
+    for char in lowercase_text:
+        if char.isalpha():
+            result.append(char)
+        elif char.isdigit():
+            result.append(char)
+        else:
+            continue
+    return &#x27;&#x27;.join(result)</pre><h4>Mantık sorusu · 0/10 · yanlış cevap (5)</h4><pre>Her geliştirici 3 PR açıyor, her PR&#x27;ı 2 farklı kişi inceliyor.
+
+Her geliştirici için:
+3 PR açıyor = 3
+Her PR için: 2 kişi inceliyor = 2
+
+Toplam inceleme:
+3 (PR açma) + 2 (PR incelişi) = 5
+
+Son satıra sadece sayıyı yaz: **5**</pre><h4>Türkçe imla düzeltme · 6/10 · 3/5 hata düzeltildi</h4><pre>Bu cümlenin yazım hatalarını düzeltti:
+
+&quot;Yarınki toplantıda herkez kendi projesini anlatacak, bende yapay zeka ajanını göstereceğim.&quot;</pre></details>
+<p class="muted">Kod ve görevler: <a href="https://github.com/yeginbatuhan/turkish-local-llm-bench">github.com/yeginbatuhan/turkish-local-llm-bench</a>
+· Batuhan Yegin – AI Developer</p>
+</body></html>

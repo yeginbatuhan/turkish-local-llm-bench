@@ -1,0 +1,63 @@
+{
+  "model": "gemma4:12b",
+  "label": "gemma4:12b",
+  "source": "https://ollama.com/library/gemma4",
+  "date": "2026-12-30",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "load_seconds": 4.5,
+  "vram_gb": 8.5,
+  "gpu_percent": 100,
+  "avg_tok_s": 116.6,
+  "total_score": 58,
+  "max_score": 60,
+  "tasks": {
+    "ozet": {
+      "score": 8,
+      "note": "2 cümle, 3/5 ana fikir",
+      "tok_s": 99.9,
+      "tokens": 75,
+      "seconds": 1.0,
+      "answer": "Şirket, müşteri hizmetleri e-postalarını sınıflandırmak için yerel bir dil modeli denedi ve modelin belirli kategorilerde başarılı olduğunu ancak karmaşık e-postalarda zorlandığını tespit etti. Ekibin bu karmaşık durumlar için insan onaylı bir kural eklemesi, işlem süresinin belirgin şekilde düşmesini sağladı."
+    },
+    "json": {
+      "score": 10,
+      "note": "5.0/5 alan doğru",
+      "tok_s": 143.8,
+      "tokens": 96,
+      "seconds": 0.8,
+      "answer": "```json\n{\n  \"pozisyon\": \"Kıdemli Yapay Zeka Mühendisi\",\n  \"sirket\": \"Deniz Finans\",\n  \"sehir\": \"İstanbul\",\n  \"calisma_modeli\": \"hibrit\",\n  \"beceriler\": [\n    \"Python\",\n    \"LangGraph\",\n    \"RAG\",\n    \"Docker\"\n  ]\n}\n```"
+    },
+    "rag": {
+      "score": 10,
+      "note": "1. soru doğru, uydurmadı",
+      "tok_s": 112.3,
+      "tokens": 16,
+      "seconds": 0.3,
+      "answer": "1) Yılda bir kez.\n2) Bağlamda yok."
+    },
+    "kod": {
+      "score": 10,
+      "note": "5/5 test geçti",
+      "tok_s": 109.3,
+      "tokens": 275,
+      "seconds": 2.7,
+      "answer": "```python\nimport re\n\ndef slugify_tr(text: str) -> str:\n    # Türkçe karakter dönüşüm tablosu\n    tr_chars = {\n        'ç': 'c', 'ğ': 'g', 'ı': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u',\n        'Ç': 'C', 'Ğ': 'G', 'İ': 'I', 'Ö': 'O', 'Ş': 'S', 'Ü': 'U'\n    }\n    \n    # Karakterleri dönüştür ve küçük harfe çevir\n    text = \"\".join(tr_chars.get(c, c) for c in text).lower()\n    \n    # Harf ve rakam dışındaki karakterleri temizle (boşluklar dahil)\n    # Sadece harf, rakam ve boşlukları bırakıp diğerlerini siliyoruz\n    text = re.sub(r'[^a-z0-9\\s]', '', text)\n    \n    # Fazladan boşlukları temizle ve kelimeler arasına tire koy\n    # split() boşlukları otomatik temizler, join ise tire ekler\n    return \"-\".join(text.split())\n```"
+    },
+    "mantik": {
+      "score": 10,
+      "note": "doğru cevap",
+      "tok_s": 119.0,
+      "tokens": 39,
+      "seconds": 0.5,
+      "answer": "5 geliştirici x 3 PR = 15 PR (toplam açılan PR sayısı)\n15 PR x 2 inceleme = 30 inceleme\n\n30"
+    },
+    "imla": {
+      "score": 10,
+      "note": "5/5 hata düzeltildi",
+      "tok_s": 115.2,
+      "tokens": 25,
+      "seconds": 0.3,
+      "answer": "Yarınki toplantıda herkes kendi projesini anlatacak, ben de yapay zeka ajanını göstereceğim."
+    }
+  }
+}

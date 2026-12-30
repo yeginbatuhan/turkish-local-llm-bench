@@ -1,0 +1,63 @@
+{
+  "model": "hf.co/Eas00000n/RepressedMouse:Q4_K_M",
+  "label": "Eas00000n/RepressedMouse:Q4_K_M",
+  "source": "https://huggingface.co/Eas00000n/RepressedMouse",
+  "date": "2026-12-30",
+  "gpu": "NVIDIA GeForce RTX 4070",
+  "load_seconds": 3.3,
+  "vram_gb": 8.1,
+  "gpu_percent": 100,
+  "avg_tok_s": 57.2,
+  "total_score": 48,
+  "max_score": 60,
+  "tasks": {
+    "ozet": {
+      "score": 8,
+      "note": "2 cümle, 3/5 ana fikir",
+      "tok_s": 52.8,
+      "tokens": 74,
+      "seconds": 1.6,
+      "answer": "Şirket, müşteri hizmetleri e-postalarını sınıflandırmak için yerel bir dil modeli denemesi gerçekleştirdi. Modelin çoklu konulu e-postalarda yaşadığı kararsızlık sorunu, e-postaların insan onayına yönlendirildiği bir kural eklenerek çözüldü ve işlem süresi kısaldı."
+    },
+    "json": {
+      "score": 10,
+      "note": "5.0/5 alan doğru",
+      "tok_s": 53.0,
+      "tokens": 84,
+      "seconds": 1.8,
+      "answer": "```json\n{\n  \"pozisyon\": \"Kıdemli Yapay Zeka Mühendisi\",\n  \"sirket\": \"Deniz Finans\",\n  \"sehir\": \"İstanbul\",\n  \"calisma_modeli\": \"hibrit\",\n  \"beceriler\": [\"Python\", \"LangGraph\", \"RAG\", \"Docker\"]\n}\n```"
+    },
+    "rag": {
+      "score": 10,
+      "note": "1. soru doğru, uydurmadı",
+      "tok_s": 54.9,
+      "tokens": 22,
+      "seconds": 0.6,
+      "answer": "1) Yılda bir kez muafiyetsiz karşılanır.\n2) Bağlamda yok"
+    },
+    "kod": {
+      "score": 2,
+      "note": "1/5 test geçti",
+      "tok_s": 53.5,
+      "tokens": 141,
+      "seconds": 2.9,
+      "answer": "```python\nimport re\nimport unicodedata\n\ndef slugify_tr(text: str) -> str:\n    # Türkçe karakterleri normalize et ve küçük harfe çevir\n    text = text.replace(\"ı\", \"i\").replace(\"İ\", \"i\").replace(\"I\", \"i\").lower()\n    text = unicodedata.normalize(\"NFKD\", text)\n    # Harf ve rakam dışındakileri temizle, kelime aralarındaki çoklu tireleri tek tire yap\n    slug = re.sub(r\"[^a-z0-9]+\", \"-\", text).strip(\"-\")\n    return slug\n```"
+    },
+    "mantik": {
+      "score": 10,
+      "note": "doğru cevap",
+      "tok_s": 74.2,
+      "tokens": 3,
+      "seconds": 0.3,
+      "answer": "30"
+    },
+    "imla": {
+      "score": 8,
+      "note": "4/5 hata düzeltildi",
+      "tok_s": 55.0,
+      "tokens": 25,
+      "seconds": 0.6,
+      "answer": "Yarınki toplantıda herkes kendi projesini anlatacak, bende yapay zeka ajanını göstereceğim."
+    }
+  }
+}
