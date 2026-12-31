@@ -4,7 +4,7 @@ Hugging Face'te her gün yeni bir model "trend" oluyor. Benim sorum basit: **bu 
 yaparken gerçekten işe yarıyor mu?** Bu repo, Ollama ile yerelde çalışan modelleri 6 küçük Türkçe görevde ölçen,
 tekrar üretilebilir bir test seti.
 
-**Canlı tablo:** https://yeginbatuhan.github.io/turkish-local-llm-bench/
+**Canlı tablo:** https://unickai.com/lab/turkish-local-llm-bench/ (yedek: https://yeginbatuhan.github.io/turkish-local-llm-bench/)
 
 ## Sonuçlar
 
