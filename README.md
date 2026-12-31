@@ -6,6 +6,8 @@ tekrar üretilebilir bir test seti.
 
 **Canlı tablo:** https://unickai.com/lab/turkish-local-llm-bench/ (yedek: https://yeginbatuhan.github.io/turkish-local-llm-bench/)
 
+![Sonuç kartı](docs/card.png)
+
 ## Sonuçlar
 
 Donanım: NVIDIA RTX 4070 (12 GB) · 31 GB RAM · Ollama · `temperature 0.2`, en fazla 800 token.

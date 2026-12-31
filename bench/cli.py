@@ -20,7 +20,10 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.command == "report":
+        from .card import write_card
+
         print(f"{report.build()} model raporlandı")
+        print(f"kart: {write_card()}")
         return
 
     ollama = Ollama(args.ollama)
